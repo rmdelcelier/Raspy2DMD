@@ -1789,6 +1789,14 @@ RCLOCALEOF
         log_warn "migrate_wpa.service non trouve, migration wpa_supplicant.conf non configuree"
     fi
 
+    # Câble direct vers le Raspberry Pi de RaspyDarts : adresse de secours 169.254.x.x sur la
+    # prise Ethernet quand aucun DHCP ne répond (NetworkManager ne la prend pas de lui-même)
+    if [ "$PICO_SEUL" != "1" ] && [ -d /etc/NetworkManager/conf.d ] && [ -f "${INSTALL_DIR}/system/NetworkManager-raspy2dmd.conf" ]; then
+        cp "${INSTALL_DIR}/system/NetworkManager-raspy2dmd.conf" /etc/NetworkManager/conf.d/raspy2dmd-cable-direct.conf
+        nmcli general reload conf 2>/dev/null || true
+        log_info "Adresse Ethernet de secours activee (cable direct vers RaspyDarts)"
+    fi
+
     # Installation du watchdog cron (surveille DMD, Web, Boutons)
     log_substep "Installation du watchdog cron des services Raspy2DMD..."
     if [ -f "${INSTALL_DIR}/system/watchdog.sh" ]; then
@@ -2063,6 +2071,10 @@ SAMBAEOF
             systemctl disable nmbd.service 2>/dev/null || true
             systemctl stop smbd.service 2>/dev/null || true
             systemctl stop nmbd.service 2>/dev/null || true
+            # Installes avec Samba (paquets recommandes de Trixie) et actifs, inutiles pour
+            # des partages simples : winbind et le controleur de domaine Active Directory
+            # occupaient la memoire et le processeur des Pi a 512 Mo
+            systemctl disable --now samba-ad-dc.service winbind.service 2>/dev/null || true
         fi
     fi
 

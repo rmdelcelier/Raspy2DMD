@@ -321,6 +321,13 @@ rm -f /etc/systemd/system/raspy2dmd.service 2>/dev/null || true
 # lui-meme apres son passage, il ne reste que si la carte n'a jamais redemarre depuis
 systemctl disable raspy2dmd-usb-gadget-firstboot.service 2>/dev/null || true
 rm -f /etc/systemd/system/raspy2dmd-usb-gadget-firstboot.service /usr/local/sbin/raspy2dmd-usb-gadget-firstboot 2>/dev/null || true
+# Message de connexion d'un Raspberry Pi non pris en charge (ServerRaspy2DMD.sh, Pi Zero / Zero W)
+rm -f /etc/profile.d/raspy2dmd-non-pris-en-charge.sh /run/raspy2dmd_unsupported 2>/dev/null || true
+# Adresse Ethernet de secours (câble direct vers RaspyDarts)
+if [ -f /etc/NetworkManager/conf.d/raspy2dmd-cable-direct.conf ]; then
+    rm -f /etc/NetworkManager/conf.d/raspy2dmd-cable-direct.conf
+    nmcli general reload conf 2>/dev/null || true
+fi
 systemctl daemon-reload 2>/dev/null || true
 
 # Ecoute reseau de Mosquitto ajoutee par l'installation (port 1883, sans mot de passe).
