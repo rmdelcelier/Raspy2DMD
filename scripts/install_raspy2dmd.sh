@@ -496,8 +496,8 @@ step_install_system_deps() {
 
     log_info "Dependances systeme installees"
 
-    # Installation des locales (FR, EN, ES, IT, DE) - toutes variantes
-    log_substep "Installation des locales (FR, EN, ES, IT, DE)..."
+    # Installation des locales (FR, EN, ES, IT, DE, NL) - toutes variantes
+    log_substep "Installation des locales (FR, EN, ES, IT, DE, NL)..."
 
     # S'assurer que locales est installe
     apt-get install -y -qq locales >> "$LOG_FILE" 2>&1 || true
@@ -531,6 +531,10 @@ step_install_system_deps() {
         "de_DE ISO-8859-1"
         "de_DE.ISO-8859-15 ISO-8859-15"
         "de_DE@euro ISO-8859-15"
+        # Neerlandais
+        "nl_NL.UTF-8"
+        "nl_NL ISO-8859-1"
+        "nl_NL@euro ISO-8859-15"
     )
 
     for locale in "${LOCALES[@]}"; do
