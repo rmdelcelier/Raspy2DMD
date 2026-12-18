@@ -321,6 +321,8 @@ rm -f /etc/systemd/system/raspy2dmd.service 2>/dev/null || true
 # lui-meme apres son passage, il ne reste que si la carte n'a jamais redemarre depuis
 systemctl disable raspy2dmd-usb-gadget-firstboot.service 2>/dev/null || true
 rm -f /etc/systemd/system/raspy2dmd-usb-gadget-firstboot.service /usr/local/sbin/raspy2dmd-usb-gadget-firstboot 2>/dev/null || true
+# Crochet NetworkManager du sous-reseau USB (pose par usb_gadget_start.sh)
+rm -f /etc/NetworkManager/dispatcher.d/90-raspy2dmd-usb0 /run/raspy2dmd_usb0 /run/raspy2dmd_usb0.lock 2>/dev/null || true
 # Message de connexion d'un Raspberry Pi non pris en charge (ServerRaspy2DMD.sh, Pi Zero / Zero W)
 rm -f /etc/profile.d/raspy2dmd-non-pris-en-charge.sh /run/raspy2dmd_unsupported 2>/dev/null || true
 # Adresse Ethernet de secours (câble direct vers RaspyDarts)
