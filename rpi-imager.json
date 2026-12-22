@@ -5,14 +5,14 @@
                },
     "os_list":  [
                     {
-                        "name":  "Raspy2DMD v1.6.2.10",
+                        "name":  "Raspy2DMD v1.6.2.11",
                         "description":  "DMD Display Controller - Pi Zero 2 W / Pi 3 / Pi 4 / Pi 5 (pas le Pi Zero / Zero W)",
                         "icon":  "https://raw.githubusercontent.com/rmdelcelier/Raspy2DMD/main/images/imager-icon.png",
-                        "url":  "https://images.raspyhub.fr/raspy2dmd/Raspy2DMD_v1.6.2.10.img.xz",
-                        "extract_size":  6554886656,
-                        "extract_sha256":  "25a7ba5cdb3170b7ab1f7953da0e17995f5a2937aa6bd379bf6ccb2b289317a6",
-                        "image_download_size":  1117191644,
-                        "release_date":  "2026-12-10",
+                        "url":  "https://images.raspyhub.fr/raspy2dmd/Raspy2DMD_v1.6.2.11.img.xz",
+                        "extract_size":  6666138112,
+                        "extract_sha256":  "bd815510b4967e43f582a29fba601270aa688a620b6e1e78bd002c886a141a6c",
+                        "image_download_size":  1117031032,
+                        "release_date":  "2026-12-22",
                         "init_format":  "cloudinit-rpi",
                         "devices":  [
                                         "pi5-32bit",
