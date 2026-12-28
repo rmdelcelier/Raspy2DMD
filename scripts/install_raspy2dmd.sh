@@ -464,7 +464,7 @@ step_install_system_deps() {
         # Sortie HDMI : pygame (SDL2 en mode KMSDRM, sans bureau) + EGL/GLES pour l'agrandissement
         # par le GPU. Sans libegl1/libgles2/libegl-mesa0 : « EGL not initialized », rien ne s'affiche.
         python3-pygame libegl1 libgles2 libegl-mesa0
-        # Lecture vidéo sur l'écran HDMI (action vid|) : mpv, décodage matériel, sortie DRM
+        # Lecture des vidéos (action vid|) sur les panneaux et sur l'écran HDMI : mpv
         mpv
     )
 
@@ -1281,8 +1281,10 @@ rgb_mode = RGB
 brightness = 50
 brightnesshours = 50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50
 led_row_addr_type = 0
+multiplexing = 0
 center_images = 1
 media_scaling = none
+video_fit = fill
 multi_hub = 0
 interrupteur = 0
 

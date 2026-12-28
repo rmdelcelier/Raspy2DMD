@@ -824,6 +824,7 @@
                 <div class="nav-item" onclick="showSection('picoh')" data-i18n="nav.item.picoh">Raspberry Pico H</div>
                 <div class="nav-item" onclick="showSection('interstate75w')" data-i18n="nav.item.interstate75w">Interstate 75 W</div>
                 <div class="nav-item" onclick="showSection('rp1pio')" data-i18n="nav.item.rp1pio">Raspberry Pi 5 (RP1 PIO)</div>
+                <div class="nav-item" onclick="showSection('scan')" data-i18n="nav.item.scan">Dalles 1/8, 1/4 Scan</div>
             </div>
         </div>
 
@@ -2764,7 +2765,7 @@ mosquitto_pub -h raspy2dmd -t "raspy2dmd" -m "gif|demo|0||.gif,.GIF"<br>
         <div class="content-section" id="vid">
             <h2 class="section-title" data-i18n="sec.vid.title">4️⃣ Images & GIFs - vid</h2>
             <div class="command-card">
-                <div class="command-title" data-i18n="cmd.vid.title">vid - Lire une vidéo sur l'écran HDMI</div>
+                <div class="command-title" data-i18n="cmd.vid.title">vid - Lire une vidéo sur les panneaux ou l'écran HDMI</div>
                 <span class="badge badge-stop" data-i18n="badge.stop">Stop l'attract mode avant affichage</span>
 
                 <div class="command-section">
@@ -2788,8 +2789,8 @@ mosquitto_pub -h raspy2dmd -t "raspy2dmd" -m "gif|demo|0||.gif,.GIF"<br>
                 <div class="command-section">
                     <h4 data-i18n="lbl.notes">Notes</h4>
                     <ul>
-                        <li data-i18n="sec.vid.li_hdmi">Disponible uniquement avec la sortie « Écran HDMI » ou « DMD + écran HDMI » : les panneaux LED ne peuvent pas afficher de vidéo (en DMD + HDMI, le DMD reste noir pendant la lecture)</li>
-                        <li data-i18n="sec.vid.li_formats">Lecture par mpv avec décodage matériel (H.264 sur Pi 3/4, HEVC sur Pi 4/5) ; format conseillé : MP4 H.264 jusqu'en 1080p</li>
+                        <li data-i18n="sec.vid.li_hdmi">Sur les panneaux LED, l'écran HDMI ou les deux ensemble, selon la sortie choisie. Cadrage sur les panneaux (page Paramètres généraux) : remplir les panneaux (bords coupés) ou voir toute la vidéo (bandes noires) ; commande équivalente : conf|DMDRenderer|video_fit:fill ou whole</li>
+                        <li data-i18n="sec.vid.li_formats">Lecture par mpv ; format conseillé : MP4 H.264, en 720p pour les panneaux (en 1080p, un Pi 3 affiche environ 15 images par seconde), jusqu'en 1080p sur l'écran HDMI</li>
                         <li data-i18n="sec.vid.li_sound">Le son suit les réglages de Raspy2DMD : sortie (HDMI ou jack), volume, son activé ou non</li>
                         <li data-i18n="sec.vid.li_stop">Toute nouvelle commande d'affichage arrête la vidéo ; les vidéos .mp4 placées dans les dossiers des scores, des coups spéciaux ou de démarrage sont aussi lues</li>
                     </ul>
@@ -4512,6 +4513,39 @@ curl -sSL https://raw.githubusercontent.com/rmdelcelier/Raspy2DMD/main/scripts/i
             </div>
         </div>
 
+        <!-- DALLES 1/8, 1/4 SCAN -->
+        <div class="content-section" id="scan">
+            <h2 class="section-title" data-i18n="sec.scan.title">⚙️ Matériel - Scan des dalles (1/8, 1/4…)</h2>
+
+            <div class="command-card">
+                <div class="command-title" data-i18n="cmd.scan.title">Utiliser des dalles en 1/8 Scan ou 1/4 Scan</div>
+
+                <div class="command-section">
+                    <h4 data-i18n="lbl.description">Description</h4>
+                    <p data-i18n-html="sec.scan.p_desc">Le <strong>scan</strong> d'une dalle est la part des lignes allumées en même temps ; il est souvent indiqué au dos (« 1/16 Scan », « 8S »…). Une dalle en 1/8 ou en 1/4, souvent prévue pour l'extérieur, affiche une image déformée avec le réglage Standard.</p>
+                    <p data-i18n-html="sec.scan.p_how">Sur la page Matériel, réglez d'abord la taille d'une dalle, puis essayez les numéros de la liste <strong>Scan des dalles</strong> jusqu'à une image correcte : la façon de câbler une dalle change d'un fabricant à l'autre. La liste ne montre que les numéros qui conviennent à la taille choisie. Commande équivalente : <code>conf|DMDRenderer|multiplexing:4</code> (0 = Standard). La matrice est recréée aussitôt, sans redémarrage.</p>
+                    <table>
+                        <thead><tr><th data-i18n="sec.scan.th_size">Taille d'une dalle</th><th data-i18n="sec.scan.th_std">Standard</th><th data-i18n="sec.scan.th_other">Autres choix de la liste</th></tr></thead>
+                        <tbody>
+                            <tr><td>64x32</td><td>1/16</td><td>1/8</td></tr>
+                            <tr><td>64x64</td><td>1/32</td><td>1/16</td></tr>
+                            <tr><td>32x16</td><td>1/8</td><td>1/4, 1/2</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="command-section">
+                    <h4 data-i18n="lbl.notes">Notes</h4>
+                    <ul>
+                        <li data-i18n="sec.scan.li_try">Pour les essais, affichez un texte fixe ou l'horloge : l'erreur de câblage se voit tout de suite</li>
+                        <li data-i18n="sec.scan.li_board">Cartes d'interface posées sur le Raspberry seulement : le réglage est masqué avec une carte d'affichage USB</li>
+                        <li data-i18n="sec.scan.li_lib">Un numéro absent de la bibliothèque rpi-rgb-led-matrix installée est ignoré : le câblage Standard est utilisé et un avertissement est écrit dans le journal</li>
+                        <li data-i18n="sec.scan.li_buy">À l'achat, préférez des dalles 64x32 en 1/16 Scan ou 64x64 en 1/32 Scan : elles fonctionnent avec Standard</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
         <!-- CONNECTIVITÉ USB -->
         <div class="content-section" id="usb">
             <h2 class="section-title" data-i18n="sec.usb.title">🔌 Connectivité - USB Gadget Mode</h2>
@@ -5622,11 +5656,11 @@ img|logo|0||.png,.PNG,.jpg,.jpeg<br>
             "cmd.rtc.title": "Gestion du module RTC (Real-Time Clock)",
             "nav.item.vid": "vid - Vidéo sur l'écran HDMI",
             "sec.vid.title": "4️⃣ Images & GIFs - vid",
-            "cmd.vid.title": "vid - Lire une vidéo sur l'écran HDMI",
+            "cmd.vid.title": "vid - Lire une vidéo sur les panneaux ou l'écran HDMI",
             "sec.vid.li_file": "<strong>fichier</strong> : nom du fichier dans /Medias/Videos (sous-dossier possible), ou chemin complet commençant par /",
             "sec.vid.li_iter": "<strong>répétitions</strong> : nombre de lectures (optionnel, 1 par défaut)",
-            "sec.vid.li_hdmi": "Disponible uniquement avec la sortie « Écran HDMI » ou « DMD + écran HDMI » : les panneaux LED ne peuvent pas afficher de vidéo (en DMD + HDMI, le DMD reste noir pendant la lecture)",
-            "sec.vid.li_formats": "Lecture par mpv avec décodage matériel (H.264 sur Pi 3/4, HEVC sur Pi 4/5) ; format conseillé : MP4 H.264 jusqu'en 1080p",
+            "sec.vid.li_hdmi": "Sur les panneaux LED, l'écran HDMI ou les deux ensemble, selon la sortie choisie. Cadrage sur les panneaux (page Paramètres généraux) : remplir les panneaux (bords coupés) ou voir toute la vidéo (bandes noires) ; commande équivalente : conf|DMDRenderer|video_fit:fill ou whole",
+            "sec.vid.li_formats": "Lecture par mpv ; format conseillé : MP4 H.264, en 720p pour les panneaux (en 1080p, un Pi 3 affiche environ 15 images par seconde), jusqu'en 1080p sur l'écran HDMI",
             "sec.vid.li_sound": "Le son suit les réglages de Raspy2DMD : sortie (HDMI ou jack), volume, son activé ou non",
             "sec.vid.li_stop": "Toute nouvelle commande d'affichage arrête la vidéo ; les vidéos .mp4 placées dans les dossiers des scores, des coups spéciaux ou de démarrage sont aussi lues",
             "sec.recap.td_vid": "Vidéo sur l'écran HDMI",
@@ -5637,6 +5671,7 @@ img|logo|0||.png,.PNG,.jpg,.jpeg<br>
             "nav.item.picoh": "Raspberry Pico H",
             "nav.item.interstate75w": "Interstate 75 W",
             "nav.item.rp1pio": "Raspberry Pi 5 (RP1 PIO)",
+            "nav.item.scan": "Dalles 1/8, 1/4 Scan",
             "sec.hdmi.title": "📺 Matériel - Sortie HDMI",
             "cmd.hdmi.title": "Afficher Raspy2DMD sur un écran HDMI",
             "sec.hdmi.badge_page": "Tuile « Sortie HDMI »",
@@ -5749,6 +5784,17 @@ img|logo|0||.png,.PNG,.jpg,.jpeg<br>
             "sec.rp1pio.p_how": "Cochez <strong>Pi 5 : piloter le DMD par le bloc PIO du RP1</strong> sur la page Matériel (affichée uniquement sur Pi 5), ou envoyez <code>conf|DMDRenderer|rp1_pio:1</code>. La matrice est recréée aussitôt, sans redémarrage.",
             "sec.rp1pio.li_lib": "Nécessite une version de rpi-rgb-led-matrix incluant le support du Pi 5 ; sinon l'option est ignorée et un avertissement est écrit dans le journal",
             "sec.rp1pio.li_other": "Sans effet sur les autres modèles",
+            "sec.scan.title": "⚙️ Matériel - Scan des dalles (1/8, 1/4…)",
+            "cmd.scan.title": "Utiliser des dalles en 1/8 Scan ou 1/4 Scan",
+            "sec.scan.p_desc": "Le <strong>scan</strong> d'une dalle est la part des lignes allumées en même temps ; il est souvent indiqué au dos (« 1/16 Scan », « 8S »…). Une dalle en 1/8 ou en 1/4, souvent prévue pour l'extérieur, affiche une image déformée avec le réglage Standard.",
+            "sec.scan.p_how": "Sur la page Matériel, réglez d'abord la taille d'une dalle, puis essayez les numéros de la liste <strong>Scan des dalles</strong> jusqu'à une image correcte : la façon de câbler une dalle change d'un fabricant à l'autre. La liste ne montre que les numéros qui conviennent à la taille choisie. Commande équivalente : <code>conf|DMDRenderer|multiplexing:4</code> (0 = Standard). La matrice est recréée aussitôt, sans redémarrage.",
+            "sec.scan.th_size": "Taille d'une dalle",
+            "sec.scan.th_std": "Standard",
+            "sec.scan.th_other": "Autres choix de la liste",
+            "sec.scan.li_try": "Pour les essais, affichez un texte fixe ou l'horloge : l'erreur de câblage se voit tout de suite",
+            "sec.scan.li_board": "Cartes d'interface posées sur le Raspberry seulement : le réglage est masqué avec une carte d'affichage USB",
+            "sec.scan.li_lib": "Un numéro absent de la bibliothèque rpi-rgb-led-matrix installée est ignoré : le câblage Standard est utilisé et un avertissement est écrit dans le journal",
+            "sec.scan.li_buy": "À l'achat, préférez des dalles 64x32 en 1/16 Scan ou 64x64 en 1/32 Scan : elles fonctionnent avec Standard",
             // --- USB ---
             "sec.usb.title": "🔌 Connectivité - USB Gadget Mode",
             "cmd.usb.title": "Connexion réseau directe via câble USB (OTG)",
@@ -6471,11 +6517,11 @@ img|logo|0||.png,.PNG,.jpg,.jpeg<br>
             "cmd.rtc.title": "RTC module management (Real-Time Clock)",
             "nav.item.vid": "vid - Video on the HDMI screen",
             "sec.vid.title": "4️⃣ Images & GIFs - vid",
-            "cmd.vid.title": "vid - Play a video on the HDMI screen",
+            "cmd.vid.title": "vid - Play a video on the panels or the HDMI screen",
             "sec.vid.li_file": "<strong>file</strong>: file name in /Medias/Videos (sub-folder allowed), or full path starting with /",
             "sec.vid.li_iter": "<strong>repeats</strong>: number of plays (optional, 1 by default)",
-            "sec.vid.li_hdmi": "Only available with the \"HDMI screen\" or \"DMD + HDMI screen\" output: LED panels cannot show videos (in DMD + HDMI, the DMD stays black during playback)",
-            "sec.vid.li_formats": "Played by mpv with hardware decoding (H.264 on Pi 3/4, HEVC on Pi 4/5); recommended format: MP4 H.264 up to 1080p",
+            "sec.vid.li_hdmi": "On the LED panels, the HDMI screen or both together, depending on the chosen output. Framing on the panels (General settings page): fill the panels (edges cropped) or show the whole video (black bars); equivalent command: conf|DMDRenderer|video_fit:fill or whole",
+            "sec.vid.li_formats": "Played by mpv; recommended format: MP4 H.264, 720p for the panels (in 1080p, a Pi 3 shows about 15 frames per second), up to 1080p on the HDMI screen",
             "sec.vid.li_sound": "Sound follows the Raspy2DMD settings: output (HDMI or jack), volume, sound on or off",
             "sec.vid.li_stop": "Any new display command stops the video; .mp4 videos placed in the score, special move or startup folders are played too",
             "sec.recap.td_vid": "Video on the HDMI screen",
@@ -6486,6 +6532,7 @@ img|logo|0||.png,.PNG,.jpg,.jpeg<br>
             "nav.item.picoh": "Raspberry Pico H",
             "nav.item.interstate75w": "Interstate 75 W",
             "nav.item.rp1pio": "Raspberry Pi 5 (RP1 PIO)",
+            "nav.item.scan": "1/8, 1/4 scan panels",
             "sec.hdmi.title": "📺 Hardware - HDMI output",
             "cmd.hdmi.title": "Show Raspy2DMD on an HDMI screen",
             "sec.hdmi.badge_page": "\"HDMI output\" tile",
@@ -6598,6 +6645,17 @@ img|logo|0||.png,.PNG,.jpg,.jpeg<br>
             "sec.rp1pio.p_how": "Tick <strong>Pi 5: drive the DMD with the RP1 PIO block</strong> on the Hardware page (only shown on a Pi 5), or send <code>conf|DMDRenderer|rp1_pio:1</code>. The matrix is recreated at once, without restarting.",
             "sec.rp1pio.li_lib": "Requires a version of rpi-rgb-led-matrix that includes Pi 5 support; otherwise the option is ignored and a warning is written to the log",
             "sec.rp1pio.li_other": "No effect on other models",
+            "sec.scan.title": "⚙️ Hardware - Panel scan rate (1/8, 1/4…)",
+            "cmd.scan.title": "Use 1/8 or 1/4 scan panels",
+            "sec.scan.p_desc": "The <strong>scan rate</strong> of a panel is the share of its rows lit at the same time; it is often printed on the back (“1/16 Scan”, “8S”…). A 1/8 or 1/4 scan panel, often made for outdoor use, shows a distorted image with the Standard setting.",
+            "sec.scan.p_how": "On the Hardware page, first set the size of one panel, then try the numbers in the <strong>Panel scan rate</strong> list until the image is correct: the internal wiring differs from one manufacturer to another. The list only shows the numbers that suit the chosen size. Equivalent command: <code>conf|DMDRenderer|multiplexing:4</code> (0 = Standard). The matrix is recreated at once, without restarting.",
+            "sec.scan.th_size": "Size of one panel",
+            "sec.scan.th_std": "Standard",
+            "sec.scan.th_other": "Other choices in the list",
+            "sec.scan.li_try": "While testing, show a fixed text or the clock: a wrong wiring is obvious at once",
+            "sec.scan.li_board": "Only for interface boards fitted on the Raspberry: the setting is hidden with a USB display board",
+            "sec.scan.li_lib": "A number missing from the installed rpi-rgb-led-matrix library is ignored: the Standard wiring is used and a warning is written to the log",
+            "sec.scan.li_buy": "When buying, prefer 64x32 panels in 1/16 scan or 64x64 panels in 1/32 scan: they work with Standard",
             "sec.usb.title": "🔌 Connectivity - USB Gadget Mode",
             "cmd.usb.title": "Direct network connection via USB cable (OTG)",
             "sec.usb.h4_models": "Compatible models",
@@ -7316,11 +7374,11 @@ img|logo|0||.png,.PNG,.jpg,.jpeg<br>
             "cmd.rtc.title": "RTC-Modul-Verwaltung (Echtzeituhr)",
             "nav.item.vid": "vid - Video auf dem HDMI-Bildschirm",
             "sec.vid.title": "4️⃣ Bilder & GIFs - vid",
-            "cmd.vid.title": "vid - Ein Video auf dem HDMI-Bildschirm abspielen",
+            "cmd.vid.title": "vid - Ein Video auf den Panels oder dem HDMI-Bildschirm abspielen",
             "sec.vid.li_file": "<strong>Datei</strong>: Dateiname in /Medias/Videos (Unterordner möglich) oder vollständiger Pfad, der mit / beginnt",
             "sec.vid.li_iter": "<strong>Wiederholungen</strong>: Anzahl der Wiedergaben (optional, Standard 1)",
-            "sec.vid.li_hdmi": "Nur mit dem Ausgang „HDMI-Bildschirm“ oder „DMD + HDMI-Bildschirm“ verfügbar: LED-Panels können keine Videos anzeigen (bei DMD + HDMI bleibt der DMD während der Wiedergabe schwarz)",
-            "sec.vid.li_formats": "Wiedergabe mit mpv und Hardware-Decodierung (H.264 auf Pi 3/4, HEVC auf Pi 4/5); empfohlenes Format: MP4 H.264 bis 1080p",
+            "sec.vid.li_hdmi": "Auf den LED-Panels, dem HDMI-Bildschirm oder beiden zusammen, je nach gewähltem Ausgang. Bildausschnitt auf den Panels (Seite mit den allgemeinen Einstellungen): Panels ausfüllen (Ränder abgeschnitten) oder ganzes Video zeigen (schwarze Balken); entsprechender Befehl: conf|DMDRenderer|video_fit:fill oder whole",
+            "sec.vid.li_formats": "Wiedergabe mit mpv; empfohlenes Format: MP4 H.264, 720p für die Panels (in 1080p zeigt ein Pi 3 etwa 15 Bilder pro Sekunde), bis 1080p auf dem HDMI-Bildschirm",
             "sec.vid.li_sound": "Der Ton folgt den Raspy2DMD-Einstellungen: Ausgang (HDMI oder Klinke), Lautstärke, Ton an oder aus",
             "sec.vid.li_stop": "Jeder neue Anzeigebefehl stoppt das Video; .mp4-Videos in den Ordnern für Punktestände, Spezialwürfe oder Start werden ebenfalls abgespielt",
             "sec.recap.td_vid": "Video auf dem HDMI-Bildschirm",
@@ -7331,6 +7389,7 @@ img|logo|0||.png,.PNG,.jpg,.jpeg<br>
             "nav.item.picoh": "Raspberry Pico H",
             "nav.item.interstate75w": "Interstate 75 W",
             "nav.item.rp1pio": "Raspberry Pi 5 (RP1 PIO)",
+            "nav.item.scan": "Panels mit 1/8-, 1/4-Scan",
             "sec.hdmi.title": "📺 Hardware - HDMI-Ausgang",
             "cmd.hdmi.title": "Raspy2DMD auf einem HDMI-Bildschirm anzeigen",
             "sec.hdmi.badge_page": "Kachel „HDMI-Ausgang“",
@@ -7443,6 +7502,17 @@ img|logo|0||.png,.PNG,.jpg,.jpeg<br>
             "sec.rp1pio.p_how": "Aktivieren Sie <strong>Pi 5: DMD über den PIO-Block des RP1 ansteuern</strong> auf der Seite Hardware (nur auf einem Pi 5 sichtbar), oder senden Sie <code>conf|DMDRenderer|rp1_pio:1</code>. Die Matrix wird sofort neu erstellt, ohne Neustart.",
             "sec.rp1pio.li_lib": "Erfordert eine Version von rpi-rgb-led-matrix mit Pi-5-Unterstützung; andernfalls wird die Option ignoriert und eine Warnung ins Protokoll geschrieben",
             "sec.rp1pio.li_other": "Ohne Wirkung auf anderen Modellen",
+            "sec.scan.title": "⚙️ Hardware - Scan der Panels (1/8, 1/4…)",
+            "cmd.scan.title": "Panels mit 1/8- oder 1/4-Scan verwenden",
+            "sec.scan.p_desc": "Der <strong>Scan</strong> eines Panels ist der Anteil der gleichzeitig leuchtenden Zeilen; er steht oft auf der Rückseite („1/16 Scan“, „8S“…). Ein Panel mit 1/8 oder 1/4, oft für den Außenbereich, zeigt mit der Einstellung Standard ein verzerrtes Bild.",
+            "sec.scan.p_how": "Stellen Sie auf der Seite Hardware zuerst die Größe eines Panels ein und probieren Sie dann die Nummern der Liste <strong>Scan der Panels</strong> durch, bis das Bild stimmt: Die interne Verdrahtung ist je nach Hersteller verschieden. Die Liste zeigt nur die Nummern, die zur gewählten Größe passen. Gleichwertiger Befehl: <code>conf|DMDRenderer|multiplexing:4</code> (0 = Standard). Die Matrix wird sofort neu erstellt, ohne Neustart.",
+            "sec.scan.th_size": "Größe eines Panels",
+            "sec.scan.th_std": "Standard",
+            "sec.scan.th_other": "Weitere Einträge der Liste",
+            "sec.scan.li_try": "Zeigen Sie zum Testen einen festen Text oder die Uhr an: Eine falsche Verdrahtung ist sofort zu sehen",
+            "sec.scan.li_board": "Nur für Interface-Platinen auf dem Raspberry: Mit einer USB-Anzeigekarte ist die Einstellung ausgeblendet",
+            "sec.scan.li_lib": "Eine Nummer, die in der installierten Bibliothek rpi-rgb-led-matrix fehlt, wird ignoriert: Es wird Standard verwendet und eine Warnung ins Protokoll geschrieben",
+            "sec.scan.li_buy": "Bevorzugen Sie beim Kauf 64x32-Panels mit 1/16-Scan oder 64x64-Panels mit 1/32-Scan: Sie funktionieren mit Standard",
             "sec.usb.title": "🔌 Konnektivität - USB-Gadget-Modus",
             "cmd.usb.title": "Direkte Netzwerkverbindung über USB-Kabel (OTG)",
             "sec.usb.h4_models": "Kompatible Modelle",
@@ -8161,11 +8231,11 @@ img|logo|0||.png,.PNG,.jpg,.jpeg<br>
             "cmd.rtc.title": "Gestión del módulo RTC (Reloj en tiempo real)",
             "nav.item.vid": "vid - Vídeo en la pantalla HDMI",
             "sec.vid.title": "4️⃣ Imágenes y GIFs - vid",
-            "cmd.vid.title": "vid - Reproducir un vídeo en la pantalla HDMI",
+            "cmd.vid.title": "vid - Reproducir un vídeo en los paneles o en la pantalla HDMI",
             "sec.vid.li_file": "<strong>archivo</strong>: nombre del archivo en /Medias/Videos (subcarpeta posible), o ruta completa que empieza por /",
             "sec.vid.li_iter": "<strong>repeticiones</strong>: número de reproducciones (opcional, 1 por defecto)",
-            "sec.vid.li_hdmi": "Disponible solo con la salida «Pantalla HDMI» o «DMD + pantalla HDMI»: los paneles LED no pueden mostrar vídeos (en DMD + HDMI, el DMD queda en negro durante la reproducción)",
-            "sec.vid.li_formats": "Reproducción con mpv y decodificación por hardware (H.264 en Pi 3/4, HEVC en Pi 4/5); formato recomendado: MP4 H.264 hasta 1080p",
+            "sec.vid.li_hdmi": "En los paneles LED, en la pantalla HDMI o en ambos a la vez, según la salida elegida. Encuadre en los paneles (página de parámetros generales): llenar los paneles (bordes recortados) o ver todo el vídeo (bandas negras); comando equivalente: conf|DMDRenderer|video_fit:fill o whole",
+            "sec.vid.li_formats": "Reproducción con mpv; formato recomendado: MP4 H.264, 720p para los paneles (en 1080p, una Pi 3 muestra unas 15 imágenes por segundo), hasta 1080p en la pantalla HDMI",
             "sec.vid.li_sound": "El sonido sigue los ajustes de Raspy2DMD: salida (HDMI o jack), volumen, sonido activado o no",
             "sec.vid.li_stop": "Cualquier nuevo comando de visualización detiene el vídeo; los vídeos .mp4 de las carpetas de puntuaciones, jugadas especiales o arranque también se reproducen",
             "sec.recap.td_vid": "Vídeo en la pantalla HDMI",
@@ -8176,6 +8246,7 @@ img|logo|0||.png,.PNG,.jpg,.jpeg<br>
             "nav.item.picoh": "Raspberry Pico H",
             "nav.item.interstate75w": "Interstate 75 W",
             "nav.item.rp1pio": "Raspberry Pi 5 (RP1 PIO)",
+            "nav.item.scan": "Paneles 1/8, 1/4 Scan",
             "sec.hdmi.title": "📺 Hardware - Salida HDMI",
             "cmd.hdmi.title": "Mostrar Raspy2DMD en una pantalla HDMI",
             "sec.hdmi.badge_page": "Mosaico «Salida HDMI»",
@@ -8288,6 +8359,17 @@ img|logo|0||.png,.PNG,.jpg,.jpeg<br>
             "sec.rp1pio.p_how": "Marque <strong>Pi 5: controlar el DMD con el bloque PIO del RP1</strong> en la página Hardware (solo visible en una Pi 5), o envíe <code>conf|DMDRenderer|rp1_pio:1</code>. La matriz se recrea al instante, sin reiniciar.",
             "sec.rp1pio.li_lib": "Requiere una versión de rpi-rgb-led-matrix con soporte para la Pi 5; si no, la opción se ignora y se escribe un aviso en el registro",
             "sec.rp1pio.li_other": "Sin efecto en los demás modelos",
+            "sec.scan.title": "⚙️ Hardware - Scan de los paneles (1/8, 1/4…)",
+            "cmd.scan.title": "Usar paneles 1/8 Scan o 1/4 Scan",
+            "sec.scan.p_desc": "El <strong>scan</strong> de un panel es la parte de las líneas encendidas al mismo tiempo; suele estar indicado en la parte trasera («1/16 Scan», «8S»…). Un panel 1/8 o 1/4, a menudo pensado para exteriores, muestra una imagen deformada con el ajuste Standard.",
+            "sec.scan.p_how": "En la página Hardware, ajuste primero el tamaño de un panel y luego pruebe los números de la lista <strong>Scan de los paneles</strong> hasta obtener una imagen correcta: el cableado interno cambia de un fabricante a otro. La lista solo muestra los números adecuados para el tamaño elegido. Comando equivalente: <code>conf|DMDRenderer|multiplexing:4</code> (0 = Standard). La matriz se recrea al instante, sin reiniciar.",
+            "sec.scan.th_size": "Tamaño de un panel",
+            "sec.scan.th_std": "Standard",
+            "sec.scan.th_other": "Otras opciones de la lista",
+            "sec.scan.li_try": "Para las pruebas, muestre un texto fijo o el reloj: un cableado incorrecto se ve enseguida",
+            "sec.scan.li_board": "Solo para las placas de interfaz montadas en la Raspberry: el ajuste se oculta con una tarjeta de visualización USB",
+            "sec.scan.li_lib": "Un número que no existe en la biblioteca rpi-rgb-led-matrix instalada se ignora: se usa el cableado Standard y se escribe un aviso en el registro",
+            "sec.scan.li_buy": "Al comprar, elija paneles 64x32 en 1/16 Scan o 64x64 en 1/32 Scan: funcionan con Standard",
             "sec.usb.title": "🔌 Conectividad - Modo USB Gadget",
             "cmd.usb.title": "Conexión de red directa por cable USB (OTG)",
             "sec.usb.h4_models": "Modelos compatibles",
@@ -9006,11 +9088,11 @@ img|logo|0||.png,.PNG,.jpg,.jpeg<br>
             "cmd.rtc.title": "Gestione del modulo RTC (Orologio in tempo reale)",
             "nav.item.vid": "vid - Video sullo schermo HDMI",
             "sec.vid.title": "4️⃣ Immagini e GIF - vid",
-            "cmd.vid.title": "vid - Riprodurre un video sullo schermo HDMI",
+            "cmd.vid.title": "vid - Riprodurre un video sui pannelli o sullo schermo HDMI",
             "sec.vid.li_file": "<strong>file</strong>: nome del file in /Medias/Videos (sottocartella possibile), oppure percorso completo che inizia con /",
             "sec.vid.li_iter": "<strong>ripetizioni</strong>: numero di riproduzioni (facoltativo, 1 predefinito)",
-            "sec.vid.li_hdmi": "Disponibile solo con l'uscita «Schermo HDMI» o «DMD + schermo HDMI»: i pannelli LED non possono mostrare video (in DMD + HDMI, il DMD resta nero durante la riproduzione)",
-            "sec.vid.li_formats": "Riproduzione con mpv e decodifica hardware (H.264 su Pi 3/4, HEVC su Pi 4/5); formato consigliato: MP4 H.264 fino a 1080p",
+            "sec.vid.li_hdmi": "Sui pannelli LED, sullo schermo HDMI o su entrambi insieme, secondo l'uscita scelta. Inquadratura sui pannelli (pagina dei parametri generali): riempire i pannelli (bordi tagliati) o vedere tutto il video (bande nere); comando equivalente: conf|DMDRenderer|video_fit:fill o whole",
+            "sec.vid.li_formats": "Riproduzione con mpv; formato consigliato: MP4 H.264, 720p per i pannelli (in 1080p, un Pi 3 mostra circa 15 immagini al secondo), fino a 1080p sullo schermo HDMI",
             "sec.vid.li_sound": "L'audio segue le impostazioni di Raspy2DMD: uscita (HDMI o jack), volume, audio attivo o no",
             "sec.vid.li_stop": "Qualsiasi nuovo comando di visualizzazione ferma il video; anche i video .mp4 nelle cartelle dei punteggi, dei colpi speciali o di avvio vengono riprodotti",
             "sec.recap.td_vid": "Video sullo schermo HDMI",
@@ -9021,6 +9103,7 @@ img|logo|0||.png,.PNG,.jpg,.jpeg<br>
             "nav.item.picoh": "Raspberry Pico H",
             "nav.item.interstate75w": "Interstate 75 W",
             "nav.item.rp1pio": "Raspberry Pi 5 (RP1 PIO)",
+            "nav.item.scan": "Pannelli 1/8, 1/4 Scan",
             "sec.hdmi.title": "📺 Hardware - Uscita HDMI",
             "cmd.hdmi.title": "Mostrare Raspy2DMD su uno schermo HDMI",
             "sec.hdmi.badge_page": "Riquadro «Uscita HDMI»",
@@ -9133,6 +9216,17 @@ img|logo|0||.png,.PNG,.jpg,.jpeg<br>
             "sec.rp1pio.p_how": "Selezionare <strong>Pi 5: pilotare il DMD con il blocco PIO del RP1</strong> nella pagina Hardware (visibile solo su un Pi 5), oppure inviare <code>conf|DMDRenderer|rp1_pio:1</code>. La matrice viene ricreata subito, senza riavvio.",
             "sec.rp1pio.li_lib": "Richiede una versione di rpi-rgb-led-matrix con supporto per il Pi 5; altrimenti l'opzione viene ignorata e un avviso viene scritto nel registro",
             "sec.rp1pio.li_other": "Nessun effetto sugli altri modelli",
+            "sec.scan.title": "⚙️ Hardware - Scan dei pannelli (1/8, 1/4…)",
+            "cmd.scan.title": "Usare pannelli 1/8 Scan o 1/4 Scan",
+            "sec.scan.p_desc": "Lo <strong>scan</strong> di un pannello è la parte delle righe accese nello stesso momento; spesso è indicato sul retro («1/16 Scan», «8S»…). Un pannello 1/8 o 1/4, spesso pensato per l'esterno, mostra un'immagine deformata con l'impostazione Standard.",
+            "sec.scan.p_how": "Nella pagina Hardware impostare prima la dimensione di un pannello, poi provare i numeri dell'elenco <strong>Scan dei pannelli</strong> fino a un'immagine corretta: il cablaggio interno cambia da un produttore all'altro. L'elenco mostra solo i numeri adatti alla dimensione scelta. Comando equivalente: <code>conf|DMDRenderer|multiplexing:4</code> (0 = Standard). La matrice viene ricreata subito, senza riavvio.",
+            "sec.scan.th_size": "Dimensione di un pannello",
+            "sec.scan.th_std": "Standard",
+            "sec.scan.th_other": "Altre scelte dell'elenco",
+            "sec.scan.li_try": "Durante le prove visualizzare un testo fisso o l'orologio: un cablaggio sbagliato si vede subito",
+            "sec.scan.li_board": "Solo per le schede di interfaccia montate sul Raspberry: con una scheda di visualizzazione USB l'impostazione è nascosta",
+            "sec.scan.li_lib": "Un numero assente dalla libreria rpi-rgb-led-matrix installata viene ignorato: si usa il cablaggio Standard e un avviso viene scritto nel registro",
+            "sec.scan.li_buy": "All'acquisto preferire pannelli 64x32 in 1/16 Scan o 64x64 in 1/32 Scan: funzionano con Standard",
             "sec.usb.title": "🔌 Connettività - Modalità USB Gadget",
             "cmd.usb.title": "Connessione di rete diretta via cavo USB (OTG)",
             "sec.usb.h4_models": "Modelli compatibili",
@@ -9848,11 +9942,11 @@ img|logo|0||.png,.PNG,.jpg,.jpeg<br>
             "cmd.rtc.title": "Beheer van de RTC-module (Real-Time Clock)",
             "nav.item.vid": "vid - Video op het HDMI-scherm",
             "sec.vid.title": "4️⃣ Afbeeldingen & GIF's - vid",
-            "cmd.vid.title": "vid - Een video afspelen op het HDMI-scherm",
+            "cmd.vid.title": "vid - Een video afspelen op de panelen of het HDMI-scherm",
             "sec.vid.li_file": "<strong>bestand</strong>: naam van het bestand in /Medias/Videos (submap mogelijk), of volledig pad dat begint met /",
             "sec.vid.li_iter": "<strong>herhalingen</strong>: aantal keer afspelen (optioneel, standaard 1)",
-            "sec.vid.li_hdmi": "Alleen beschikbaar met de uitgang \"HDMI-scherm\" of \"DMD + HDMI-scherm\": de ledpanelen kunnen geen video weergeven (bij DMD + HDMI blijft de DMD zwart tijdens het afspelen)",
-            "sec.vid.li_formats": "Afspelen met mpv met hardwaredecodering (H.264 op Pi 3/4, HEVC op Pi 4/5); aanbevolen formaat: MP4 H.264 tot 1080p",
+            "sec.vid.li_hdmi": "Op de ledpanelen, het HDMI-scherm of beide samen, volgens de gekozen uitgang. Beeldkader op de panelen (pagina met algemene instellingen): panelen vullen (randen afgesneden) of hele video tonen (zwarte balken); gelijkwaardig commando: conf|DMDRenderer|video_fit:fill of whole",
+            "sec.vid.li_formats": "Afspelen met mpv; aanbevolen formaat: MP4 H.264, 720p voor de panelen (in 1080p toont een Pi 3 ongeveer 15 beelden per seconde), tot 1080p op het HDMI-scherm",
             "sec.vid.li_sound": "Het geluid volgt de instellingen van Raspy2DMD: uitgang (HDMI of jack), volume, geluid aan of uit",
             "sec.vid.li_stop": "Elke nieuwe weergaveopdracht stopt de video; .mp4-video's in de mappen voor scores, speciale worpen of het opstarten worden ook afgespeeld",
             "sec.recap.td_vid": "Video op het HDMI-scherm",
@@ -9863,6 +9957,7 @@ img|logo|0||.png,.PNG,.jpg,.jpeg<br>
             "nav.item.picoh": "Raspberry Pico H",
             "nav.item.interstate75w": "Interstate 75 W",
             "nav.item.rp1pio": "Raspberry Pi 5 (RP1 PIO)",
+            "nav.item.scan": "Panelen met 1/8-, 1/4-scan",
             "sec.hdmi.title": "📺 Hardware - HDMI-uitgang",
             "cmd.hdmi.title": "Raspy2DMD weergeven op een HDMI-scherm",
             "sec.hdmi.badge_page": "Tegel \"HDMI-uitgang\"",
@@ -9975,6 +10070,17 @@ img|logo|0||.png,.PNG,.jpg,.jpeg<br>
             "sec.rp1pio.p_how": "Vink <strong>Pi 5: de DMD aansturen via het PIO-blok van de RP1</strong> aan op de pagina Hardware (alleen zichtbaar op een Pi 5), of stuur <code>conf|DMDRenderer|rp1_pio:1</code>. De matrix wordt meteen opnieuw aangemaakt, zonder herstart.",
             "sec.rp1pio.li_lib": "Vereist een versie van rpi-rgb-led-matrix met ondersteuning voor de Pi 5; anders wordt de optie genegeerd en wordt er een waarschuwing in het logboek geschreven",
             "sec.rp1pio.li_other": "Geen effect op andere modellen",
+            "sec.scan.title": "⚙️ Hardware - Scan van de panelen (1/8, 1/4…)",
+            "cmd.scan.title": "Panelen met 1/8- of 1/4-scan gebruiken",
+            "sec.scan.p_desc": "De <strong>scan</strong> van een paneel is het deel van de rijen dat tegelijk brandt; die staat vaak op de achterkant (“1/16 Scan”, “8S”…). Een paneel met 1/8 of 1/4, vaak bedoeld voor buiten, toont met de instelling Standard een vervormd beeld.",
+            "sec.scan.p_how": "Stel op de pagina Hardware eerst de grootte van één paneel in en probeer daarna de nummers in de lijst <strong>Scan van de panelen</strong> tot het beeld klopt: de interne bedrading verschilt per fabrikant. De lijst toont alleen de nummers die bij de gekozen grootte passen. Gelijkwaardig commando: <code>conf|DMDRenderer|multiplexing:4</code> (0 = Standard). De matrix wordt meteen opnieuw aangemaakt, zonder herstart.",
+            "sec.scan.th_size": "Grootte van één paneel",
+            "sec.scan.th_std": "Standard",
+            "sec.scan.th_other": "Andere keuzes in de lijst",
+            "sec.scan.li_try": "Toon tijdens het testen een vaste tekst of de klok: verkeerde bedrading is meteen zichtbaar",
+            "sec.scan.li_board": "Alleen voor interfacekaarten op de Raspberry: met een USB-displaykaart is de instelling verborgen",
+            "sec.scan.li_lib": "Een nummer dat ontbreekt in de geïnstalleerde bibliotheek rpi-rgb-led-matrix wordt genegeerd: de bedrading Standard wordt gebruikt en er wordt een waarschuwing in het logboek geschreven",
+            "sec.scan.li_buy": "Kies bij aankoop 64x32-panelen met 1/16-scan of 64x64-panelen met 1/32-scan: die werken met Standard",
             "sec.usb.title": "🔌 Connectiviteit - USB Gadget Mode",
             "cmd.usb.title": "Directe netwerkverbinding via USB-kabel (OTG)",
             "sec.usb.h4_models": "Compatibele modellen",
